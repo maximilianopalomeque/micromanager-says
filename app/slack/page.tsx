@@ -27,6 +27,7 @@ type Content = {
   slashTitle: string;
   slashDesc: string;
   slashSteps: string[];
+  slashNote: string;
   footerHome: string;
 };
 
@@ -86,11 +87,13 @@ const STRINGS: Record<Lang, Content> = {
       "Para tener un /micromanager en tu workspace que postee una frase al canal:",
     slashSteps: [
       "Creá una app en api.slack.com/apps → «From scratch».",
-      "Andá a «Slash Commands» → «Create New Command».",
-      "Command: /micromanager",
-      "Request URL: __URL__/api/slack",
+      "En «Basic Information» → «App Credentials», copiá el Signing Secret.",
+      "Cargalo en Vercel como variable SLACK_SIGNING_SECRET (Project → Settings → Environment Variables) y redeployá.",
+      "En «Slash Commands» → «Create New Command» → Command: /micromanager · Request URL (abajo).",
       "Instalá la app en tu workspace y probá /micromanager 🙂",
     ],
+    slashNote:
+      "El POST /api/slack valida la firma de Slack (X-Slack-Signature) con ese secret y rechaza cualquier request que no venga de tu app. Sin el secret configurado, devuelve 503.",
     footerHome: "← micromanager-says 🙂",
   },
   en: {
@@ -148,11 +151,13 @@ const STRINGS: Record<Lang, Content> = {
       "To get a /micromanager in your workspace that posts a phrase to the channel:",
     slashSteps: [
       "Create an app at api.slack.com/apps → “From scratch”.",
-      "Go to “Slash Commands” → “Create New Command”.",
-      "Command: /micromanager",
-      "Request URL: __URL__/api/slack",
+      "In “Basic Information” → “App Credentials”, copy the Signing Secret.",
+      "Add it to Vercel as the SLACK_SIGNING_SECRET variable (Project → Settings → Environment Variables) and redeploy.",
+      "In “Slash Commands” → “Create New Command” → Command: /micromanager · Request URL (below).",
       "Install the app in your workspace and try /micromanager 🙂",
     ],
+    slashNote:
+      "POST /api/slack verifies Slack's signature (X-Slack-Signature) with that secret and rejects any request that isn't from your app. Without the secret configured, it returns 503.",
     footerHome: "← micromanager-says 🙂",
   },
 };
@@ -315,6 +320,7 @@ export default function SlackPage() {
               className="copy-on-code"
             />
           </div>
+          <p className="doc-note">🔒 {s.slashNote}</p>
         </section>
 
         <footer className="doc-footer">

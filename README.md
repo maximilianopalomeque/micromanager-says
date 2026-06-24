@@ -49,16 +49,22 @@ Publicá el workflow y listo: la joda se manda sola.
 
 ### 5. Slash command propio (`/micromanager`)
 
-Para tener un `/micromanager` que postee una frase al canal, creá un
-[Slack App](https://api.slack.com/apps) → **Slash Commands** → New Command:
+Para tener un `/micromanager` que postee una frase al canal:
 
-- **Command:** `/micromanager`
-- **Request URL:** `https://micromanager-says.vercel.app/api/slack`
-- **Short Description:** `Pregunta cómo venimos 🙂`
+1. Creá un [Slack App](https://api.slack.com/apps) → **From scratch**.
+2. En **Basic Information → App Credentials**, copiá el **Signing Secret**.
+3. Cargalo en Vercel como variable de entorno **`SLACK_SIGNING_SECRET`**
+   (Project → Settings → Environment Variables) y redeployá.
+4. En **Slash Commands → Create New Command**:
+   - **Command:** `/micromanager`
+   - **Request URL:** `https://micromanager-says.vercel.app/api/slack`
+   - **Short Description:** `Pregunta cómo venimos 🙂`
+5. Instalá la app en tu workspace. Pasale `es` o `en` como argumento
+   (`/micromanager en`) para elegir idioma.
 
-El endpoint ya responde en el formato que Slack espera
-(`response_type: in_channel`). Pasale `es` o `en` como argumento
-(`/micromanager en`) para elegir idioma.
+> 🔒 El `POST /api/slack` **verifica la firma de Slack** (`X-Slack-Signature`,
+> HMAC-SHA256 sobre el secret, con anti-replay de ±5 min) y solo responde a
+> requests que vengan de tu app. Sin el secret configurado devuelve `503`.
 
 > 💡 Para los métodos 1–4 **no necesitás crear ninguna Slack App ni permisos**:
 > alcanza con el link de Vercel.
@@ -99,7 +105,14 @@ curl "https://micromanager-says.vercel.app/api/slack?lang=es"
 }
 ```
 
-En `POST` (lo que manda Slack) toma el idioma del campo `text` del comando.
+- **`GET`** → abierto (API pública, idioma por `?lang=`).
+- **`POST`** → reservado a Slack: solo responde si la firma `X-Slack-Signature`
+  es válida (HMAC-SHA256 con `SLACK_SIGNING_SECRET`, anti-replay ±5 min) y el
+  body tiene forma de slash command. Toma el idioma del campo `text`. Si no, devuelve
+  `401` (firma), `400` (formato) o `503` (secret no configurado).
+
+> Para correr la API en local con el slash command, copiá `.env.example` a
+> `.env.local` y completá `SLACK_SIGNING_SECRET`.
 
 ---
 
