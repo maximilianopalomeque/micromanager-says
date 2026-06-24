@@ -77,14 +77,275 @@ body {
   text-wrap: balance;
 }
 
-.hint {
+.bottom {
   position: absolute;
-  bottom: 24px;
+  bottom: 20px;
   left: 0;
   right: 0;
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   padding: 0 24px;
+}
+
+.hint {
+  margin: 0;
   font-size: 14px;
   font-weight: 500;
   color: #993c1d;
+}
+
+.footer {
+  margin: 0;
+}
+
+.footer-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: #993c1d;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(153, 60, 29, 0.5);
+  padding-bottom: 1px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.footer-link:hover {
+  border-bottom-color: #993c1d;
+}
+
+/* --- Slack integration doc page (/slack) --- */
+.doc {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 72px 24px 56px;
+  cursor: auto;
+  text-align: left;
+}
+
+.doc-toggle {
+  position: fixed;
+}
+
+.doc-inner {
+  width: 100%;
+  max-width: 640px;
+}
+
+.doc-back {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: #993c1d;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.doc-back:hover {
+  text-decoration: underline;
+}
+
+.doc-title {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #4a1b0c;
+}
+
+.doc-intro {
+  margin: 0 0 24px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #4a1b0c;
+}
+
+.doc-section {
+  margin: 40px 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(153, 60, 29, 0.3);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #993c1d;
+}
+
+.url-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background: rgba(153, 60, 29, 0.1);
+  border: 1px solid rgba(153, 60, 29, 0.35);
+  border-radius: 12px;
+}
+
+.url-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #993c1d;
+}
+
+.url-code {
+  flex: 1 1 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  color: #4a1b0c;
+  word-break: break-all;
+}
+
+.method {
+  margin-bottom: 26px;
+}
+
+.method-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #4a1b0c;
+}
+
+.method-body {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #4a1b0c;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #993c1d;
+  color: #f5c4b3;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.endpoint-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  color: #4a1b0c;
+  word-break: break-all;
+}
+
+.code-box {
+  position: relative;
+}
+
+.code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: #4a1b0c;
+  color: #f5c4b3;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.code-pre code {
+  font: inherit;
+  color: inherit;
+}
+
+.copy-btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border: 1px solid #993c1d;
+  border-radius: 999px;
+  background: transparent;
+  color: #993c1d;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.copy-btn:hover {
+  background: #993c1d;
+  color: #f5c4b3;
+}
+
+.copy-on-code {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #f5c4b3;
+  border-color: #f5c4b3;
+  color: #4a1b0c;
+}
+
+.copy-on-code:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #4a1b0c;
+}
+
+.doc-note {
+  padding: 14px 16px;
+  margin: 8px 0 0;
+  background: rgba(153, 60, 29, 0.1);
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #4a1b0c;
+}
+
+.steps {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.steps li {
+  margin-bottom: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #4a1b0c;
+}
+
+.doc-footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(153, 60, 29, 0.3);
+  font-size: 14px;
+  color: #993c1d;
+}
+
+.doc-footer a {
+  color: #993c1d;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.doc-footer a:hover {
+  text-decoration: underline;
+}
+
+.sep {
+  opacity: 0.55;
 }

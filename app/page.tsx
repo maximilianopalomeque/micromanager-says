@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { phrases, type Lang } from "./phrases";
 
 const STORAGE_KEY = "micromanager-says:lang";
@@ -8,6 +9,11 @@ const STORAGE_KEY = "micromanager-says:lang";
 const hints: Record<Lang, string> = {
   es: "Hacé clic o apretá espacio",
   en: "Click or press space",
+};
+
+const slackCta: Record<Lang, string> = {
+  es: "¿Cómo integrarlo a Slack? →",
+  en: "How to add it to Slack? →",
 };
 
 const ariaLabels: Record<Lang, string> = {
@@ -111,7 +117,14 @@ export default function Home() {
         {phrases[lang][index]}
       </p>
 
-      <p className="hint">{hints[lang]}</p>
+      <div className="bottom">
+        <p className="hint">{hints[lang]}</p>
+        <nav className="footer" onClick={(e) => e.stopPropagation()}>
+          <Link className="footer-link" href="/slack">
+            {slackCta[lang]}
+          </Link>
+        </nav>
+      </div>
     </main>
   );
 }

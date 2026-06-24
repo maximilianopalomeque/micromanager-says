@@ -9,6 +9,10 @@
 Una vez deployado, el link `https://micromanager-says.vercel.app` se puede meter
 en Slack de varias formas, de la más simple a la más automática:
 
+> 📖 **Guía interactiva (ES/EN) dentro de la app:**
+> **https://micromanager-says.vercel.app/slack** — también accesible desde el
+> link "¿Cómo integrarlo a Slack? →" abajo en la pantalla principal.
+
 ### 1. Pegá el link y dejá que se previsualice (lo más rápido)
 
 Pegá `https://micromanager-says.vercel.app` en cualquier canal o DM. Slack arma
@@ -43,17 +47,59 @@ Buenos días equipo 🙂 ¿Cómo venimos? → https://micromanager-says.vercel.a
 
 Publicá el workflow y listo: la joda se manda sola.
 
-### 5. Slash command propio (avanzado, opcional)
+### 5. Slash command propio (`/micromanager`)
 
-Si querés un `/micromanager` que abra la página, creá un
+Para tener un `/micromanager` que postee una frase al canal, creá un
 [Slack App](https://api.slack.com/apps) → **Slash Commands** → New Command:
 
 - **Command:** `/micromanager`
-- **Request URL:** un endpoint tuyo que responda con el link (o usá un redirect)
+- **Request URL:** `https://micromanager-says.vercel.app/api/slack`
 - **Short Description:** `Pregunta cómo venimos 🙂`
 
-> 💡 Como la página es 100% estática, para los métodos 1–4 **no necesitás crear
-> ninguna Slack App ni permisos**: alcanza con el link de Vercel.
+El endpoint ya responde en el formato que Slack espera
+(`response_type: in_channel`). Pasale `es` o `en` como argumento
+(`/micromanager en`) para elegir idioma.
+
+> 💡 Para los métodos 1–4 **no necesitás crear ninguna Slack App ni permisos**:
+> alcanza con el link de Vercel.
+
+---
+
+## 🔌 API
+
+La página suma dos _Route Handlers_ públicos (CORS abierto, una frase al azar por
+request). Parámetro `lang=es | en` (default `es`).
+
+### `GET /api/phrase`
+
+```bash
+curl "https://micromanager-says.vercel.app/api/phrase?lang=es"
+```
+
+```json
+{
+  "phrase": "¿Cómo venimos? 🙂",
+  "lang": "es",
+  "url": "https://micromanager-says.vercel.app"
+}
+```
+
+### `GET` · `POST /api/slack`
+
+Respuesta lista para un slash command de Slack:
+
+```bash
+curl "https://micromanager-says.vercel.app/api/slack?lang=es"
+```
+
+```json
+{
+  "response_type": "in_channel",
+  "text": "¿Cómo venimos? 🙂"
+}
+```
+
+En `POST` (lo que manda Slack) toma el idioma del campo `text` del comando.
 
 ---
 
@@ -69,7 +115,8 @@ aparece otra frase de micromanagement al azar. El color **nunca** cambia.
 - **ES / EN** con toggle arriba a la derecha (se recuerda en `localStorage`).
 - Clic en cualquier lado o barra espaciadora → frase nueva al azar (sin repetir
   la anterior dos veces seguidas).
-- 100% estático / cliente. Sin backend ni base de datos.
+- Pantalla principal estática + página `/slack` con la guía de integración.
+- Mini-API (`/api/phrase`, `/api/slack`) para usar las frases desde cualquier lado.
 - Responsive y accesible (`tabindex`, `aria-label`, `aria-live`).
 
 ## Stack
