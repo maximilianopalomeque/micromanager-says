@@ -30,6 +30,7 @@ export const phrases = {
     "¿Cómo viene el sprint? 🙂",
     "Recordatorio: el cliente pregunta, ¿qué le digo? 🙂",
     "¿Estimación actualizada? La de ayer ya quedó vieja 🙂",
+    "¿Esto en qué estado está? 🙂",
   ],
   en: [
     "How's it going? 🙂",
@@ -62,6 +63,7 @@ export const phrases = {
     "How's the sprint going? 🙂",
     "Reminder: the client is asking, what do I tell them? 🙂",
     "Updated estimate? Yesterday's is already stale 🙂",
+    "What's the status on this? 🙂",
   ],
 } as const;
 
